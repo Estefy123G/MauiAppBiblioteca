@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:models="clr-namespace:MauiAppBiblioteca.Models"
+             x:Class="MauiAppBiblioteca.Views.LibrosPage"
+             Title="Todos los libros"
+             BackgroundColor="#F4F6FA">
+
+    <Grid RowDefinitions="Auto,*,Auto" Padding="16" RowSpacing="12">
+
+        <VerticalStackLayout Grid.Row="0" Spacing="2">
+            <Label Text="Todos los libros" FontSize="26" FontAttributes="Bold" TextColor="#1F3A5F" />
+            <Label Text="Toque un libro para editarlo" FontSize="13" TextColor="#5B6B7F" />
+        </VerticalStackLayout>
+
+        <CollectionView Grid.Row="1" x:Name="LibrosCollectionView"
+                        SelectionMode="Single"
+                        SelectionChanged="LibrosCollectionView_SelectionChanged">
+            <CollectionView.EmptyView>
+                <Label Text="Aún no hay libros registrados."
+                       HorizontalTextAlignment="Center" Margin="20" TextColor="#5B6B7F" />
+            </CollectionView.EmptyView>
+            <CollectionView.ItemsLayout>
+                <LinearItemsLayout Orientation="Vertical" ItemSpacing="8" />
+            </CollectionView.ItemsLayout>
+            <CollectionView.ItemTemplate>
+                <DataTemplate x:DataType="models:Libro">
+                    <Border BackgroundColor="White" Stroke="#D9E0EA"
+                            StrokeShape="RoundRectangle 10" Padding="14,10">
+                        <Grid ColumnDefinitions="*,Auto">
+                            <VerticalStackLayout Spacing="2">
+                                <Label FontSize="16" FontAttributes="Bold" TextColor="#1F2937">
+                                    <Label.FormattedText>
+                                        <FormattedString>
+                                            <Span Text="{Binding Id, StringFormat='#{0} '}" TextColor="#8A94A6" />
+                                            <Span Text="{Binding Titulo}" />
+                                        </FormattedString>
+                                    </Label.FormattedText>
+                                </Label>
+                                <Label FontSize="12" TextColor="#5B6B7F">
+                                    <Label.FormattedText>
+                                        <FormattedString>
+                                            <Span Text="{Binding AutorNombre}" />
+                                            <Span Text=" · " />
+                                            <Span Text="{Binding Genero}" />
+                                            <Span Text=" · " />
+                                            <Span Text="{Binding Anio}" />
+                                        </FormattedString>
+                                    </Label.FormattedText>
+                                </Label>
+                            </VerticalStackLayout>
+                            <Label Grid.Column="1" VerticalOptions="Center" FontSize="12" TextColor="#1F3A5F"
+                                   Text="{Binding Ejemplares, StringFormat='{0} ejempl.'}" />
+                        </Grid>
+                    </Border>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+
+        <Button Grid.Row="2" x:Name="cmdVolver" Text="Volver a autores"
+                BackgroundColor="#8A94A6" TextColor="White"
+                CornerRadius="8" HeightRequest="48"
+                Clicked="cmdVolver_Clicked" />
+    </Grid>
+</ContentPage>

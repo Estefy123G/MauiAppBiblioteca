@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:models="clr-namespace:MauiAppBiblioteca.Models"
+             x:Class="MauiAppBiblioteca.Views.AutoresPage"
+             Title="Biblioteca - Autores"
+             BackgroundColor="#F4F6FA">
+
+    <Grid RowDefinitions="Auto,Auto,*,Auto" Padding="16" RowSpacing="12">
+
+        <!-- Encabezado -->
+        <VerticalStackLayout Grid.Row="0" Spacing="2">
+            <Label Text="Autores" FontSize="26" FontAttributes="Bold" TextColor="#1F3A5F" />
+            <Label Text="Seleccione un autor para ver y gestionar sus libros"
+                   FontSize="13" TextColor="#5B6B7F" />
+        </VerticalStackLayout>
+
+        <!-- Búsqueda -->
+        <SearchBar Grid.Row="1" x:Name="BuscarSearchBar"
+                   Placeholder="Buscar autor por nombre..."
+                   BackgroundColor="White"
+                   TextChanged="BuscarSearchBar_TextChanged" />
+
+        <!-- Lista maestro -->
+        <CollectionView Grid.Row="2" x:Name="AutoresCollectionView"
+                        SelectionMode="Single"
+                        SelectionChanged="AutoresCollectionView_SelectionChanged">
+            <CollectionView.EmptyView>
+                <Label Text="No hay autores registrados. Pulse 'Nuevo autor' para agregar uno."
+                       HorizontalTextAlignment="Center" Margin="20" TextColor="#5B6B7F" />
+            </CollectionView.EmptyView>
+            <CollectionView.ItemsLayout>
+                <LinearItemsLayout Orientation="Vertical" ItemSpacing="8" />
+            </CollectionView.ItemsLayout>
+            <CollectionView.ItemTemplate>
+                <DataTemplate x:DataType="models:Autor">
+                    <Border BackgroundColor="White" Stroke="#D9E0EA" StrokeThickness="1"
+                            StrokeShape="RoundRectangle 10" Padding="14,10">
+                        <Grid ColumnDefinitions="*,Auto">
+                            <VerticalStackLayout Spacing="2">
+                                <Label FontSize="17" FontAttributes="Bold" TextColor="#1F2937">
+                                    <Label.FormattedText>
+                                        <FormattedString>
+                                            <Span Text="{Binding Id, StringFormat='#{0} '}" TextColor="#8A94A6" />
+                                            <Span Text="{Binding Nombre}" />
+                                        </FormattedString>
+                                    </Label.FormattedText>
+                                </Label>
+                                <Label Text="{Binding Nacionalidad}" FontSize="13" TextColor="#5B6B7F" />
+                            </VerticalStackLayout>
+                            <Border Grid.Column="1" BackgroundColor="#E8EEF7" StrokeThickness="0"
+                                    StrokeShape="RoundRectangle 12" Padding="10,4" VerticalOptions="Center">
+                                <Label Text="{Binding TotalLibros, StringFormat='{0} libro(s)'}"
+                                       FontSize="12" TextColor="#1F3A5F" />
+                            </Border>
+                        </Grid>
+                    </Border>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+
+        <!-- Barra de navegación -->
+        <Grid Grid.Row="3" ColumnDefinitions="*,*" ColumnSpacing="10">
+            <Button x:Name="cmdNuevoAutor" Text="+ Nuevo autor"
+                    BackgroundColor="#1F3A5F" TextColor="White" FontAttributes="Bold"
+                    CornerRadius="8" HeightRequest="48"
+                    Clicked="cmdNuevoAutor_Clicked" />
+            <Button Grid.Column="1" x:Name="cmdVerLibros" Text="Ver todos los libros"
+                    BackgroundColor="#E0A526" TextColor="#1F2937" FontAttributes="Bold"
+                    CornerRadius="8" HeightRequest="48"
+                    Clicked="cmdVerLibros_Clicked" />
+        </Grid>
+    </Grid>
+</ContentPage>

@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:models="clr-namespace:MauiAppBiblioteca.Models"
+             x:Class="MauiAppBiblioteca.Views.AutorPage"
+             Title="Autor"
+             BackgroundColor="#F4F6FA">
+
+    <Grid RowDefinitions="Auto,Auto,*,Auto,Auto" Padding="16" RowSpacing="10">
+
+        <!-- Datos del autor (MAESTRO) -->
+        <Border Grid.Row="0" BackgroundColor="White" Stroke="#D9E0EA"
+                StrokeShape="RoundRectangle 10" Padding="14">
+            <VerticalStackLayout Spacing="6">
+                <Label x:Name="TituloLabel" Text="Nuevo autor" FontSize="20"
+                       FontAttributes="Bold" TextColor="#1F3A5F" />
+
+                <Label Text="Id" FontSize="13" TextColor="#5B6B7F" />
+                <Entry x:Name="IdEntry" IsReadOnly="True" Placeholder="Se genera automáticamente" />
+
+                <Label Text="Nombre *" FontSize="13" TextColor="#5B6B7F" />
+                <Entry x:Name="NombreEntry" Placeholder="Ej: Gabriel García Márquez" />
+
+                <Label Text="Nacionalidad *" FontSize="13" TextColor="#5B6B7F" />
+                <Entry x:Name="NacionalidadEntry" Placeholder="Ej: Colombiana" />
+
+                <Label Text="Observaciones" FontSize="13" TextColor="#5B6B7F" />
+                <Entry x:Name="ObservacionesEntry" Placeholder="Ej: Premio Nobel de Literatura 1982" />
+
+                <Grid ColumnDefinitions="*,*" ColumnSpacing="10" Margin="0,6,0,0">
+                    <Button x:Name="cmdGuardar" Text="Guardar autor"
+                            BackgroundColor="#1F3A5F" TextColor="White" CornerRadius="8"
+                            Clicked="cmdGuardar_Clicked" />
+                    <Button Grid.Column="1" x:Name="cmdEliminar" Text="Eliminar autor"
+                            BackgroundColor="#C0392B" TextColor="White" CornerRadius="8"
+                            IsEnabled="False"
+                            Clicked="cmdEliminar_Clicked" />
+                </Grid>
+            </VerticalStackLayout>
+        </Border>
+
+        <!-- Encabezado del DETALLE -->
+        <Label Grid.Row="1" x:Name="LibrosLabel" Text="Libros del autor"
+               FontSize="18" FontAttributes="Bold" TextColor="#1F3A5F" Margin="0,6,0,0" />
+
+        <!-- Lista DETALLE: libros del autor -->
+        <CollectionView Grid.Row="2" x:Name="LibrosCollectionView"
+                        SelectionMode="Single"
+                        SelectionChanged="LibrosCollectionView_SelectionChanged">
+            <CollectionView.EmptyView>
+                <Label x:Name="SinLibrosLabel"
+                       Text="Guarde el autor para poder registrar sus libros."
+                       HorizontalTextAlignment="Center" Margin="10" TextColor="#5B6B7F" />
+            </CollectionView.EmptyView>
+            <CollectionView.ItemsLayout>
+                <LinearItemsLayout Orientation="Vertical" ItemSpacing="6" />
+            </CollectionView.ItemsLayout>
+            <CollectionView.ItemTemplate>
+                <DataTemplate x:DataType="models:Libro">
+                    <Border BackgroundColor="White" Stroke="#D9E0EA"
+                            StrokeShape="RoundRectangle 8" Padding="12,8">
+                        <Grid ColumnDefinitions="*,Auto">
+                            <VerticalStackLayout Spacing="2">
+                                <Label FontSize="15" FontAttributes="Bold" TextColor="#1F2937">
+                                    <Label.FormattedText>
+                                        <FormattedString>
+                                            <Span Text="{Binding Id, StringFormat='#{0} '}" TextColor="#8A94A6" />
+                                            <Span Text="{Binding Titulo}" />
+                                        </FormattedString>
+                                    </Label.FormattedText>
+                                </Label>
+                                <Label FontSize="12" TextColor="#5B6B7F">
+                                    <Label.FormattedText>
+                                        <FormattedString>
+                                            <Span Text="{Binding Genero}" />
+                                            <Span Text=" · " />
+                                            <Span Text="{Binding Anio}" />
+                                        </FormattedString>
+                                    </Label.FormattedText>
+                                </Label>
+                            </VerticalStackLayout>
+                            <Label Grid.Column="1" VerticalOptions="Center" FontSize="12" TextColor="#1F3A5F"
+                                   Text="{Binding Ejemplares, StringFormat='{0} ejempl.'}" />
+                        </Grid>
+                    </Border>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+
+        <Button Grid.Row="3" x:Name="cmdNuevoLibro" Text="+ Agregar libro"
+                BackgroundColor="#E0A526" TextColor="#1F2937" FontAttributes="Bold"
+                CornerRadius="8" HeightRequest="48" IsEnabled="False"
+                Clicked="cmdNuevoLibro_Clicked" />
+
+        <Button Grid.Row="4" x:Name="cmdVolver" Text="Volver a autores"
+                BackgroundColor="#8A94A6" TextColor="White"
+                CornerRadius="8" HeightRequest="44"
+                Clicked="cmdVolver_Clicked" />
+    </Grid>
+</ContentPage>

@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="MauiAppBiblioteca.Views.LibroPage"
+             Title="Libro"
+             BackgroundColor="#F4F6FA">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="16" Spacing="10">
+
+            <Border BackgroundColor="White" Stroke="#D9E0EA"
+                    StrokeShape="RoundRectangle 10" Padding="14">
+                <VerticalStackLayout Spacing="6">
+                    <Label x:Name="TituloLabel" Text="Nuevo libro" FontSize="20"
+                           FontAttributes="Bold" TextColor="#1F3A5F" />
+                    <Label x:Name="AutorLabel" Text="Autor:" FontSize="13" TextColor="#5B6B7F" />
+
+                    <Grid ColumnDefinitions="*,*" ColumnSpacing="10" Margin="0,8,0,0">
+                        <VerticalStackLayout>
+                            <Label Text="Id libro" FontSize="13" TextColor="#5B6B7F" />
+                            <Entry x:Name="IdEntry" IsReadOnly="True" Placeholder="Automático" />
+                        </VerticalStackLayout>
+                        <VerticalStackLayout Grid.Column="1">
+                            <Label Text="Id autor" FontSize="13" TextColor="#5B6B7F" />
+                            <Entry x:Name="AutorIdEntry" IsReadOnly="True" />
+                        </VerticalStackLayout>
+                    </Grid>
+
+                    <Label Text="Título *" FontSize="13" TextColor="#5B6B7F" />
+                    <Entry x:Name="TituloEntry" Placeholder="Ej: Cien años de soledad" />
+
+                    <Label Text="Género *" FontSize="13" TextColor="#5B6B7F" />
+                    <Picker x:Name="GeneroPicker" Title="Seleccione un género" />
+
+                    <Label Text="Año de publicación *" FontSize="13" TextColor="#5B6B7F" />
+                    <Entry x:Name="AnioEntry" Placeholder="Ej: 1967" Keyboard="Numeric" />
+
+                    <Label Text="Ejemplares disponibles *" FontSize="13" TextColor="#5B6B7F" />
+                    <Entry x:Name="EjemplaresEntry" Placeholder="Ej: 3" Keyboard="Numeric" />
+                </VerticalStackLayout>
+            </Border>
+
+            <Button x:Name="cmdGuardar" Text="Guardar libro"
+                    BackgroundColor="#1F3A5F" TextColor="White" FontAttributes="Bold"
+                    CornerRadius="8" HeightRequest="48"
+                    Clicked="cmdGuardar_Clicked" />
+            <Button x:Name="cmdEliminar" Text="Eliminar libro"
+                    BackgroundColor="#C0392B" TextColor="White"
+                    CornerRadius="8" HeightRequest="48" IsVisible="False"
+                    Clicked="cmdEliminar_Clicked" />
+            <Button x:Name="cmdVolver" Text="Volver"
+                    BackgroundColor="#8A94A6" TextColor="White"
+                    CornerRadius="8" HeightRequest="48"
+                    Clicked="cmdVolver_Clicked" />
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>
